@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">留白之间：街角的留白一天</title>
+  <desc id="desc">展览系列海报。暖白纸底、深群青拼贴色条与街区影像组成解构式展览版面，穿插中英小字与活动信息。</desc>
+  <defs>
+    <pattern id="paper" width="140" height="140" patternUnits="userSpaceOnUse">
+      <path d="M0 40H140M40 0V140" stroke="#30477d" stroke-opacity=".035" stroke-width="2"/>
+      <circle cx="17" cy="108" r="1.4" fill="#111317" opacity=".08"/>
+    </pattern>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V14" stroke="#f2eee3" stroke-opacity=".34" stroke-width="2"/>
+    </pattern>
+    <clipPath id="photo-window"><rect x="62" y="652" width="1076" height="688"/></clipPath>
+  </defs>
+  <rect width="1200" height="1800" fill="#f2eee3"/>
+  <rect width="1200" height="1800" fill="url(#paper)"/>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="66" y="82" font-size="30" font-weight="900" letter-spacing="3">留白之间</text>
+    <text x="68" y="117" font-size="16" letter-spacing="3">社区文化空间 / STREET INDEX</text>
+    <text x="1135" y="77" text-anchor="end" font-size="18" font-weight="800" letter-spacing="2">展览  /  01</text>
+    <text x="1135" y="118" text-anchor="end" font-size="26" font-weight="800" letter-spacing="2">2027 / 03</text>
+  </g>
+  <path d="M65 155H1135" stroke="#30477d" stroke-width="2"/>
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="2">
+    <text x="68" y="198">EXHIBITION NOTES / 01</text>
+    <text x="68" y="224" font-size="15">街区观察　·　日常路径　·　公共文化</text>
+    <text x="1132" y="198" text-anchor="end">SPACE BETWEEN / SPRING</text>
+  </g>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="900">
+    <text x="42" y="414" font-size="208" letter-spacing="-13">街角的</text>
+    <text x="48" y="624" font-size="198" letter-spacing="-13">留白一天</text>
+  </g>
+  <g fill="#111317" font-family="Arial,sans-serif" font-weight="800">
+    <text x="68" y="675" font-size="38" letter-spacing="2">A DAY BETWEEN STREETS</text>
+  </g>
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="1.3" opacity=".92">
+    <text x="70" y="273">一场关于街区日常与公共空间的视觉观察</text>
+    <text x="70" y="298">A WALK THROUGH EVERYDAY CULTURE</text>
+    <text x="70" y="326">展览　·　街区漫游　·　日常档案</text>
+    <text x="70" y="353">EXHIBITION / WALK / FIELD NOTES</text>
+    <text x="718" y="300">STREET INDEX　/　01</text>
+    <text x="718" y="326">COMMUNITY CULTURE SPACE</text>
+  </g>
+
+  <!-- Reuse the existing street photograph from the exhibition poster. -->
+  <image href="/images/liubai-exhibition-poster.png" x="0" y="0" width="1200" height="1693" preserveAspectRatio="none" clip-path="url(#photo-window)"/>
+  <rect x="62" y="652" width="1076" height="688" fill="none" stroke="#111317" stroke-opacity=".5" stroke-width="1"/>
+
+  <path d="M115 462L775 427L794 527L130 564L110 545Z" fill="#30477d"/>
+  <path d="M115 462L775 427L794 527L130 564L110 545Z" fill="url(#hatch)" opacity=".55"/>
+  <path d="M915 218L1020 206L1094 850L985 862L993 794L956 748Z" fill="#30477d"/>
+  <path d="M195 742L290 731L345 1348L246 1358L253 1290L221 1247Z" fill="#30477d"/>
+  <path d="M354 1084L1114 1252L1090 1364L327 1197L310 1172L337 1139Z" fill="#30477d"/>
+  <path d="M354 1084L1114 1252L1090 1364L327 1197L310 1172L337 1139Z" fill="url(#hatch)" opacity=".42"/>
+  <g fill="#f2eee3" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="900">
+    <text x="168" y="525" font-size="35" letter-spacing="1" transform="rotate(-3 168 525)">留白之间　·　街角索引</text>
+    <text x="866" y="438" font-size="24" letter-spacing="2" transform="rotate(84 866 438)">EXHIBITION / 01</text>
+    <text x="495" y="1176" font-size="34" letter-spacing="1" transform="rotate(12 495 1176)">03.06—03.14　/　01 展间</text>
+    <text x="260" y="1285" font-size="28" letter-spacing="3" transform="rotate(-90 260 1285)">STREET INDEX</text>
+  </g>
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">
+    <text x="85" y="720">FIELD RECORD / 街区日常　·　空间观察</text>
+    <text x="724" y="713">EXHIBITION　/　03.06—03.14</text>
+    <text x="720" y="742">10:00—18:00　·　FREE ENTRY</text>
+    <text x="374" y="1040" transform="rotate(12 374 1040)">COMMUNITY CULTURE　/　OPEN SPACE　/　DAILY LIFE</text>
+    <text x="375" y="1310">STREET NOTES　·　WALK　·　READ　·　MEET</text>
+  </g>
+
+  <path d="M66 1450H1135" stroke="#30477d" stroke-width="2"/>
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="68" y="1512" font-size="17" font-weight="800" letter-spacing="2">展览信息 / EXHIBITION NOTES</text>
+    <text x="68" y="1590" font-size="48" font-weight="900" letter-spacing="-1">03.06—03.14</text>
+    <text x="68" y="1635" font-size="27" font-weight="800">10:00—18:00</text>
+    <text x="68" y="1692" font-size="18">街区漫游　·　展览　·　自由入场</text>
+    <text x="68" y="1730" font-size="17">01 展间　/　社区文化空间</text>
+    <text x="1135" y="1512" text-anchor="end" font-size="23" font-weight="900">留白之间</text>
+    <text x="1135" y="1550" text-anchor="end" font-size="15" letter-spacing="2">街角索引 / 01</text>
+    <text x="1135" y="1750" text-anchor="end" font-size="12" letter-spacing="1.5">CONCEPT EXHIBITION　·　2027 SPRING</text>
+  </g>
+</svg>

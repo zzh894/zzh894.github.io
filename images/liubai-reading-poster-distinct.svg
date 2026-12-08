@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">留白之间 · 散步的人在读计划</title>
+  <desc id="desc">读书会系列海报。以书页、页边注释和步行路径为构图线索，用克制的群青书脊与大幅留白区别于展览主视觉。</desc>
+  <defs>
+    <pattern id="paper" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 34H120M34 0V120" stroke="#30477d" stroke-opacity=".035" stroke-width="1.5"/>
+      <circle cx="14" cy="84" r="1.2" fill="#111317" opacity=".06"/>
+    </pattern>
+    <style><![CDATA[
+      @keyframes page-glow { 0%, 100% { opacity: .84; } 50% { opacity: 1; } }
+      @keyframes route-flow { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -112; } }
+      @keyframes route-reader { 0%, 100% { transform: translate(0,0); } 28% { transform: translate(202px,0); } 48% { transform: translate(202px,-120px); } 74% { transform: translate(410px,-120px); } 100% { transform: translate(456px,-202px); } }
+      .reading-page { animation: page-glow 4.8s ease-in-out infinite; }
+      .walking-path { animation: route-flow 1.5s linear infinite; }
+      .route-reader { transform-box: fill-box; animation: route-reader 5.6s cubic-bezier(.5,0,.5,1) infinite; }
+      @media (prefers-reduced-motion: reduce) { .reading-page, .walking-path, .route-reader { animation: none !important; } }
+    ]]></style>
+  </defs>
+  <rect width="1200" height="1800" fill="#f2eee3"/>
+  <rect width="1200" height="1800" fill="url(#paper)"/>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="72" y="78" font-size="29" font-weight="900" letter-spacing="3">留白之间</text>
+    <text x="74" y="111" font-size="15" letter-spacing="3">社区文化空间　/　STREET INDEX</text>
+    <text x="1128" y="76" text-anchor="end" font-size="18" font-weight="800" letter-spacing="2">共读　02</text>
+    <text x="1128" y="111" text-anchor="end" font-size="25" font-weight="800" letter-spacing="2">2027 / 03</text>
+  </g>
+  <path d="M72 146H1128" stroke="#30477d" stroke-width="2"/>
+
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="2">
+    <text x="74" y="190">READING SESSION　/　NO. 02</text>
+    <text x="1128" y="190" text-anchor="end">WALKING NOTES　·　OPEN CULTURE</text>
+  </g>
+
+  <!-- Open-book field: a restrained blue spine and page-like columns. -->
+  <path class="reading-page" d="M654 250H1098V1308H654Q624 1308 624 1278V280Q624 250 654 250Z" fill="#30477d"/>
+  <path d="M642 250V1308" stroke="#19243c" stroke-width="18"/>
+  <path d="M684 312H1052M684 1208H1052" stroke="#f2eee3" stroke-opacity=".28" stroke-width="2"/>
+  <text x="690" y="370" fill="#f2eee3" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="3">WALKING NOTES</text>
+  <text x="690" y="414" fill="#f2eee3" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">READING SESSION　/　02</text>
+
+  <g fill="#111317" font-family="Georgia,'Songti SC','SimSun',serif" font-weight="700">
+    <text x="70" y="480" font-size="184" letter-spacing="-8">散步的</text>
+    <text x="90" y="692" font-size="212" letter-spacing="-10">人</text>
+  </g>
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="900">
+    <text x="80" y="822" font-size="74" letter-spacing="-2">在读计划</text>
+    <text x="83" y="866" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">A PAGE FOR A WALK</text>
+  </g>
+
+  <g fill="#f2eee3" font-family="Georgia,'Songti SC','SimSun',serif">
+    <text x="690" y="584" font-size="66" font-weight="700">散步的人</text>
+    <text x="692" y="638" font-size="24" letter-spacing="2">A WALKER, A READER</text>
+    <text x="692" y="744" font-size="20">带来一页和散步有关的文字，</text>
+    <text x="692" y="781" font-size="20">读给彼此听。</text>
+  </g>
+  <g fill="#f2eee3" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="1.7">
+    <text x="692" y="920">ONE PAGE　/　ONE WALK</text>
+    <text x="692" y="948">ONE MEETING　/　ONE STORY</text>
+    <text x="692" y="1005">READ TOGETHER　·　SHARE A PAGE</text>
+  </g>
+
+  <!-- Page-margin notes and a quiet walking route replace the diagonal collage. -->
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="1.2">
+    <text x="82" y="944">共读　·　街角观察　·　日常片段</text>
+    <text x="82" y="971">READING / STREET NOTES / EVERYDAY STORIES</text>
+    <text x="82" y="1014">社区文化空间　/　02 共读桌</text>
+    <text x="82" y="1042">COMMUNITY CULTURE　·　OPEN TABLE</text>
+    <text x="82" y="1098">FIELD NOTE　01</text>
+    <text x="82" y="1125">在路上读，也把路读给彼此听。</text>
+  </g>
+  <path class="walking-path" d="M92 1210H250Q294 1210 294 1166V1138Q294 1090 342 1090H502Q548 1090 548 1044V1008" fill="none" stroke="#30477d" stroke-width="7" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <circle cx="92" cy="1210" r="9" fill="#30477d"/>
+  <circle cx="548" cy="1008" r="9" fill="#30477d"/>
+  <circle class="route-reader" cx="92" cy="1210" r="10" fill="#30477d" stroke="#f2eee3" stroke-width="3"/>
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">
+    <text x="82" y="1250">起点 / STREET</text>
+    <text x="420" y="978">终点 / PAGE</text>
+    <text x="690" y="1160">FIELD NOTES　·　READING TABLE　·　03 / 14</text>
+  </g>
+
+  <path d="M72 1390H1128" stroke="#30477d" stroke-width="2"/>
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="74" y="1452" font-size="16" font-weight="800" letter-spacing="2">共读信息 / READING NOTES</text>
+    <text x="74" y="1535" font-size="49" font-weight="900">03.14　周日</text>
+    <text x="74" y="1582" font-size="27" font-weight="800">15:00—16:30</text>
+    <text x="74" y="1642" font-size="18">02 共读桌　/　预约参加</text>
+    <text x="74" y="1680" font-size="15" letter-spacing="1.5">READING SESSION　·　WALKING NOTES</text>
+    <text x="1128" y="1452" text-anchor="end" font-size="21" font-weight="900">散步的人 · 在读计划</text>
+    <text x="1128" y="1490" text-anchor="end" font-size="14" letter-spacing="2">留白之间　/　社区文化空间</text>
+    <text x="1128" y="1680" text-anchor="end" font-size="12" letter-spacing="1.5">CONCEPT PROGRAMME　·　2027 SPRING</text>
+  </g>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">留白之间 · 街角的留白一天</title>
+  <desc id="desc">展览系列海报。以街巷瓷砖与自行车为几何化档案图像，采用网格信息、克制标题和暖白与群青的对比。</desc>
+  <defs>
+    <pattern id="paper" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 28H120M28 0V120" stroke="#30477d" stroke-opacity=".035" stroke-width="1.5"/>
+      <circle cx="14" cy="81" r="1.2" fill="#111317" opacity=".06"/>
+    </pattern>
+    <pattern id="tile" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#d7d5cc"/>
+      <path d="M0 0H56V56H0Z" fill="none" stroke="#f2eee3" stroke-width="4"/>
+      <path d="M9 12L40 8M7 37L25 34" stroke="#a6a69f" stroke-width="2" opacity=".55"/>
+    </pattern>
+    <style><![CDATA[
+      @keyframes archive-scan { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .92; } 82% { opacity: .72; } 100% { transform: translateY(470px); opacity: 0; } }
+      @keyframes archive-draw { 0%, 8% { stroke-dashoffset: 3100; opacity: .25; } 38%, 72% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -420; opacity: .42; } }
+      @keyframes archive-title { 0%, 10% { letter-spacing: -3px; } 40%, 100% { letter-spacing: -8px; } }
+      .archive-scan { transform-box: view-box; transform-origin: 0 0; animation: archive-scan 5.4s ease-in-out infinite; }
+      .archive-bike { stroke-dasharray: 3100; animation: archive-draw 6.2s cubic-bezier(.4,0,.2,1) infinite; }
+      .archive-title { animation: archive-title 6.2s ease-in-out infinite alternate; }
+      @media (prefers-reduced-motion: reduce) { .archive-scan, .archive-bike, .archive-title { animation: none !important; stroke-dashoffset: 0 !important; letter-spacing: -8px !important; } }
+    ]]></style>
+  </defs>
+  <rect width="1200" height="1800" fill="#f2eee3"/>
+  <rect width="1200" height="1800" fill="url(#paper)"/>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="72" y="78" font-size="29" font-weight="900" letter-spacing="3">留白之间</text>
+    <text x="74" y="111" font-size="15" letter-spacing="3">社区文化空间　/　STREET INDEX</text>
+    <text x="1128" y="76" text-anchor="end" font-size="18" font-weight="800" letter-spacing="2">展览　01</text>
+    <text x="1128" y="111" text-anchor="end" font-size="25" font-weight="800" letter-spacing="2">2027 / 03</text>
+  </g>
+  <path d="M72 146H1128" stroke="#30477d" stroke-width="2"/>
+
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="2">
+    <text x="74" y="190">EXHIBITION ARCHIVE　/　NO. 01</text>
+    <text x="1128" y="190" text-anchor="end">街区观察　·　日常路径</text>
+  </g>
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="900">
+    <text class="archive-title" x="68" y="366" font-size="155" letter-spacing="-8">街角的</text>
+    <text class="archive-title" x="68" y="520" font-size="155" letter-spacing="-8">留白一天</text>
+  </g>
+  <text x="76" y="575" fill="#30477d" font-family="Arial,sans-serif" font-size="29" font-weight="800" letter-spacing="2">A DAY BETWEEN STREETS</text>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" letter-spacing="1.2">
+    <text x="76" y="228">一场关于街区日常与公共空间的视觉观察</text>
+    <text x="76" y="253">A WALK THROUGH EVERYDAY CULTURE</text>
+    <text x="76" y="280">展览　·　街区漫游　·　日常档案</text>
+    <text x="76" y="305">EXHIBITION / WALK / FIELD NOTES</text>
+    <text x="807" y="228">SPACE BETWEEN / SPRING</text>
+    <text x="807" y="253">STREET INDEX　·　01</text>
+  </g>
+
+  <!-- Documentary street archive: tiled wall, shutter and bicycle geometry. -->
+  <rect x="72" y="650" width="1056" height="662" fill="#30477d"/>
+  <rect x="90" y="668" width="626" height="626" fill="url(#tile)"/>
+  <rect x="716" y="668" width="394" height="626" fill="#19243c"/>
+  <path d="M716 730H1110M716 808H1110M716 886H1110M716 964H1110M716 1042H1110M716 1120H1110M716 1198H1110" stroke="#52617a" stroke-width="5" opacity=".65"/>
+  <path d="M716 668V1294" stroke="#f2eee3" stroke-width="9" opacity=".9"/>
+  <g class="archive-bike" fill="none" stroke="#f2eee3" stroke-width="12" opacity=".92">
+    <circle cx="806" cy="1124" r="126"/>
+    <circle cx="1031" cy="1124" r="126"/>
+    <path d="M806 1124L875 943L960 1124H806L912 1000L1031 1124L960 1124L1004 996L1066 952"/>
+    <path d="M870 943H956M1052 950L1110 945M868 943L842 918M1049 951L1021 917"/>
+  </g>
+  <path class="archive-scan" d="M90 690H1110" stroke="#f2eee3" stroke-width="3" opacity="0"/>
+  <g fill="#f2eee3" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="800">
+    <text x="102" y="712" font-size="15" letter-spacing="2">FIELD IMAGE　/　街角记录</text>
+    <text x="1090" y="712" text-anchor="end" font-size="14" letter-spacing="2">01　—　03</text>
+    <text x="1110" y="1278" text-anchor="end" font-size="14" letter-spacing="2">STREET ARCHIVE</text>
+  </g>
+  <path d="M72 1360H1128" stroke="#30477d" stroke-width="2"/>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="74" y="1430" font-size="16" font-weight="800" letter-spacing="2">展览信息 / EXHIBITION NOTES</text>
+    <text x="74" y="1510" font-size="49" font-weight="900">03.06—03.14</text>
+    <text x="74" y="1558" font-size="27" font-weight="800">10:00—18:00</text>
+    <text x="74" y="1620" font-size="18">01 展间　/　自由入场</text>
+    <text x="74" y="1652" font-size="15" letter-spacing="1.5">COMMUNITY CULTURE SPACE</text>
+    <text x="1128" y="1430" text-anchor="end" font-size="22" font-weight="900">街区日常 / 空间观察</text>
+    <text x="1128" y="1466" text-anchor="end" font-size="15" letter-spacing="2">EXHIBITION　·　WALK　·　READ</text>
+    <text x="1128" y="1648" text-anchor="end" font-size="13" letter-spacing="1.5">CONCEPT PROJECT / 2027 SPRING</text>
+  </g>
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" letter-spacing="1.8">
+    <text x="74" y="1715">STREET INDEX　/　FIELD NOTES　/　01</text>
+    <text x="1128" y="1715" text-anchor="end">留白之间　·　社区文化空间</text>
+  </g>
+</svg>

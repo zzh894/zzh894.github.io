@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="title desc">
+  <title id="title">留白之间：街角索引</title>
+  <desc id="desc">竖版当代艺术活动海报。暖白纸面上以黑色中英大字和深群青色纸条交叠，斜向色条排入日期、开放时间与展间信息。</desc>
+  <defs>
+    <pattern id="paper-lines" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M0 28H160M35 0V160M142 0V160" stroke="#30477d" stroke-opacity=".025" stroke-width="2"/>
+      <circle cx="14" cy="112" r="1.5" fill="#17202b" opacity=".07"/>
+      <circle cx="104" cy="61" r="1" fill="#17202b" opacity=".06"/>
+    </pattern>
+    <pattern id="strip-hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V16" stroke="#f2eee3" stroke-opacity=".38" stroke-width="3"/>
+    </pattern>
+    <style><![CDATA[
+      @keyframes poster-sweep { 0%, 100% { transform: translateX(-34px); } 50% { transform: translateX(38px); } }
+      @keyframes poster-drift { 0%, 100% { transform: translateY(-20px); } 50% { transform: translateY(26px); } }
+      @keyframes type-pulse { 0%, 100% { opacity: .76; } 50% { opacity: 1; } }
+      .poster-band { transform-box: fill-box; transform-origin: center; animation: poster-sweep 5s cubic-bezier(.45,0,.55,1) infinite; }
+      .poster-band--late { animation-delay: -2.5s; }
+      .poster-shape { transform-box: fill-box; transform-origin: center; animation: poster-drift 5.8s ease-in-out infinite; }
+      .poster-shape--late { animation-delay: -2.9s; }
+      .poster-headline { animation: type-pulse 4.5s ease-in-out infinite; }
+      .poster-headline--late { animation-delay: -2.1s; }
+      @media (prefers-reduced-motion: reduce) { .poster-band, .poster-shape, .poster-headline { animation: none !important; } }
+    ]]></style>
+    <clipPath id="poster-field"><rect x="52" y="215" width="1096" height="1240"/></clipPath>
+  </defs>
+  <rect width="1200" height="1800" fill="#f2eee3"/>
+  <rect width="1200" height="1800" fill="url(#paper-lines)"/>
+
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="66" y="84" font-size="32" font-weight="900" letter-spacing="3">留白之间</text>
+    <text x="68" y="121" font-size="17" letter-spacing="4">社区文化空间</text>
+    <text x="1135" y="78" font-size="18" font-weight="800" text-anchor="end" letter-spacing="3">三月活动</text>
+    <text x="1135" y="120" font-size="27" font-family="Arial,sans-serif" font-weight="800" text-anchor="end" letter-spacing="2">2027 / 03</text>
+  </g>
+  <path d="M65 158H1135" stroke="#30477d" stroke-width="2"/>
+
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="68" y="204" font-size="13" font-weight="800" letter-spacing="3">FIELD NOTES / 01</text>
+    <text x="68" y="230" font-size="15" letter-spacing="2">街区观察 · 日常路径 · 文化相遇</text>
+    <text x="1132" y="204" font-size="13" font-weight="800" text-anchor="end" letter-spacing="2">OPEN CULTURE</text>
+    <text x="1132" y="230" font-size="13" text-anchor="end" letter-spacing="2">SPRING EDITION / 2027</text>
+  </g>
+
+  <g clip-path="url(#poster-field)">
+    <text class="poster-headline" x="-48" y="502" fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="286" font-weight="900" letter-spacing="-22">街角的</text>
+    <text class="poster-headline poster-headline--late" x="-65" y="764" fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="236" font-weight="900" letter-spacing="-17">留白一天</text>
+    <text x="66" y="862" fill="#111317" font-family="Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="-3">SPACE BETWEEN</text>
+
+    <!-- Dense editorial microcopy runs behind the collage, like the reference poster. -->
+    <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" opacity=".9">
+      <text x="68" y="292" font-size="14" font-weight="700" letter-spacing="2">STREET INDEX / FIELD RECORDS / 2027 SPRING</text>
+      <text x="68" y="320" font-size="16" letter-spacing="2">社区文化空间　·　街区观察　·　日常路径</text>
+      <text x="68" y="348" font-size="13" letter-spacing="1.4">EXHIBITION / READING / CREATOR TALK</text>
+      <text x="68" y="590" font-size="15" font-weight="700" letter-spacing="1.5">街角索引　/　NEIGHBORHOOD INDEX</text>
+      <text x="68" y="616" font-size="13" letter-spacing="1">DAILY CULTURE　·　PUBLIC SPACE　·　WALKING NOTES</text>
+      <text x="68" y="646" font-size="14" letter-spacing="1">展览　03.06—03.14　/　10:00—18:00</text>
+      <text x="68" y="674" font-size="13" letter-spacing="1.4">自由入场　·　01 展间　·　活动示例</text>
+      <text x="356" y="923" font-size="14" font-weight="700" letter-spacing="1.5">活动单元 / PROGRAMME</text>
+      <text x="356" y="948" font-size="13" letter-spacing="1">展览　·　读书会　·　创作者分享</text>
+      <text x="356" y="975" font-size="12" letter-spacing="1.5">EXHIBITION　/　READING　/　TALK</text>
+      <text x="670" y="1165" font-size="13" font-weight="700" letter-spacing="1.5" transform="rotate(26 670 1165)">街区日常　·　空间观察　·　路径记录</text>
+      <text x="440" y="1377" font-size="14" font-weight="700" letter-spacing="1.5">留白之间　/　SPACE BETWEEN</text>
+      <text x="440" y="1403" font-size="12" letter-spacing="1.5">WALK　·　READ　·　SHARE　/　OPEN CULTURE</text>
+    </g>
+
+    <path class="poster-band" d="M142 442L818 405L833 523L153 564L139 547L150 529Z" fill="#30477d"/>
+    <path class="poster-band" d="M142 442L818 405L833 523L153 564L139 547L150 529Z" fill="url(#strip-hatch)" opacity=".5"/>
+    <path class="poster-shape" d="M934 196L1060 183L1115 1172L990 1184L1001 1090L970 1055Z" fill="#30477d"/>
+    <path class="poster-shape poster-shape--late" d="M154 687L264 673L316 1416L204 1425L218 1325L178 1260Z" fill="#30477d"/>
+    <path class="poster-band poster-band--late" d="M362 1002L1115 1373L1058 1481L302 1109L286 1086L325 1052Z" fill="#30477d"/>
+    <path class="poster-band poster-band--late" d="M362 1002L1115 1373L1058 1481L302 1109L286 1086L325 1052Z" fill="url(#strip-hatch)" opacity=".42"/>
+    <path class="poster-shape" d="M813 726L952 712L970 938L831 950L844 914L806 885Z" fill="#30477d"/>
+
+    <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" opacity=".92">
+      <text x="420" y="1072" font-size="13" font-weight="800" letter-spacing="1.5" transform="rotate(26 420 1072)">街角索引 / STREET INDEX / 01</text>
+      <text x="535" y="1134" font-size="12" letter-spacing="1.2" transform="rotate(26 535 1134)">社区文化空间　·　自由入场　·　2027 / 03</text>
+      <text x="875" y="813" font-size="12" font-weight="800" letter-spacing="1" transform="rotate(-5 875 813)">EXHIBITION / 03.06—03.14</text>
+      <text x="876" y="890" font-size="12" letter-spacing="1" transform="rotate(-5 876 890)">FIELD NOTES　/　OPEN CULTURE</text>
+    </g>
+
+    <g fill="#f2eee3" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="900">
+      <text x="195" y="511" font-size="42" letter-spacing="-1" transform="rotate(-3 195 511)">留白之间 · 03.06—03.27</text>
+    </g>
+    <g fill="#f2eee3" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-weight="900" transform="rotate(26 720 1240)">
+      <text x="470" y="1217" font-size="45" letter-spacing="-1">03.06—03.14  /  10:00—18:00</text>
+      <text x="604" y="1275" font-size="44" letter-spacing="1">01 展间  /  自由入场</text>
+    </g>
+    <text x="246" y="1322" fill="#f2eee3" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="37" font-weight="900" letter-spacing="4" transform="rotate(-90 246 1322)">街角索引 / 01 展间</text>
+    <text x="842" y="852" fill="#f2eee3" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="2" transform="rotate(-5 842 852)">STREET INDEX</text>
+  </g>
+
+  <path d="M66 1492H1135" stroke="#30477d" stroke-width="2"/>
+  <g fill="#111317" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="68" y="1554" font-size="18" font-weight="800" letter-spacing="3">活动信息 / EVENT NOTES</text>
+    <text x="68" y="1620" font-size="43" font-weight="900" letter-spacing="-1">03.06—03.27</text>
+    <text x="68" y="1662" font-size="23" font-weight="700" letter-spacing="1">展览 / 读书会 / 创作者分享</text>
+    <text x="68" y="1716" font-size="20">展览 03.06—03.14　10:00—18:00</text>
+    <text x="68" y="1752" font-size="20">01 展间　/　自由入场</text>
+    <text x="520" y="1554" font-size="15" font-weight="800" letter-spacing="2">活动单元 / PROGRAMME</text>
+    <text x="520" y="1592" font-size="16">展览　·　读书会</text>
+    <text x="520" y="1620" font-size="16">创作者分享</text>
+    <text x="520" y="1662" font-size="13" letter-spacing="1">EXHIBITION / READING</text>
+    <text x="520" y="1687" font-size="13" letter-spacing="1">TALK / OPEN CULTURE</text>
+    <text x="790" y="1554" font-size="15" font-weight="800" letter-spacing="2">主题线索 / KEYWORDS</text>
+    <text x="790" y="1592" font-size="16">街区日常　·　空间观察</text>
+    <text x="790" y="1620" font-size="16">路径记录　·　文化相遇</text>
+    <text x="790" y="1662" font-size="13" letter-spacing="1">STREET INDEX / 01</text>
+    <text x="790" y="1687" font-size="13" letter-spacing="1">WALK · READ · SHARE</text>
+    <text x="1135" y="1554" font-size="25" font-weight="900" text-anchor="end">留白之间</text>
+    <text x="1135" y="1592" font-size="17" text-anchor="end" letter-spacing="2">自发概念项目 · 活动示例</text>
+  </g>
+  <g fill="#30477d" font-family="Arial,'Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" letter-spacing="2">
+    <text x="68" y="1782">LB—03  /  INDEX SERIES</text>
+    <text x="1135" y="1782" text-anchor="end">WALK · READ · SHARE</text>
+  </g>
+</svg>

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>有节 · 习惯管理 App 概念原型</title>
+<style>
+:root{--paper:#fbf7ef;--surface:#fffdf8;--ink:#1C1C1E;--muted:#525b51;--line:#dcd8cc;--orange:#ff865f;--yellow:#f9d77b;--green:#315a46;--mint:#deebdb;--focus:#154fa5;--board:#eae6da;--font:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--board);color:var(--ink);font:16px/1.55 var(--font)}button,a,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px} [hidden]{display:none!important}h1,h2,h3,p{margin:0}button{border:0}small,.small{font-size:12px}.muted{color:var(--muted)}.mono{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.shell{max-width:1752px;margin:auto;padding:0 clamp(20px,4vw,64px) 76px}.mast{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #c7c3b6}.wordmark{display:flex;align-items:center;gap:10px;font-weight:800}.mark{display:inline-grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--orange)}.mark i{width:17px;height:12px;border:solid var(--ink);border-width:2px 0;transform:rotate(-24deg)}.mast a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13px;font-weight:750;white-space:nowrap}.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,375px);gap:24px;align-items:end;padding:56px 0 37px}.eyebrow{font:700 12px/1.5 Consolas,monospace;letter-spacing:.15em;text-transform:uppercase}.intro .eyebrow{color:var(--green);margin-bottom:12px}.intro h1{font-size:clamp(44px,6.8vw,98px);font-weight:900;line-height:1;letter-spacing:-.09em}.intro h1 span{font-weight:500}.intro p{max-width:32ch;font-size:15px;color:var(--muted)}.intro p+p{margin-top:8px}.screen-picker{display:none}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.55vw,26px);align-items:start}.board-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 9px;font-size:13px;font-weight:800}.board-label span{font-size:11px;font-weight:500;color:var(--muted)}
+.phone{container-type:inline-size;position:relative;background:var(--paper);border:1px solid #c8c4b7;border-radius:30px;min-height:726px;display:flex;flex-direction:column;overflow:clip;box-shadow:0 14px 30px -23px #45403085}.screenbar{display:flex;min-height:60px;align-items:center;justify-content:space-between;gap:8px;padding:8px 17px;font-size:12px;font-weight:750}.screenbar .wordmark{gap:7px}.screenbar .mark{width:24px;height:24px}.screenbar .mark i{width:12px;height:8px}.screenbar .iconbtn{margin-left:-6px}.screenbody{padding:0 17px 16px;flex:1}.screenbody h2{font-size:clamp(27px,10cqw,42px);font-weight:900;line-height:1.12;letter-spacing:-.057em}.screenbody h2:focus{outline:none}.lead{margin-top:8px;font-size:13px;color:var(--muted)}.sectionline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:19px 0 9px}.sectionline h3{font-size:15px}.sectionline span{color:var(--muted);font-size:11px}.rail{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.tile{min-width:0;min-height:35px;border-radius:9px;background:#eeeae0;display:grid;place-items:center;font-size:12px;font-weight:800;text-align:center}.tile.done{background:var(--green);color:white}.tile.light{background:var(--yellow);color:var(--ink)}.tile.rest{background:var(--surface);border:1px dashed #747d70}.tile.future{background:transparent;border:1px solid var(--line)}.tile.none{background:#eeeae0}.days{margin-bottom:5px;color:var(--muted);font-size:11px;text-align:center}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.iconbtn{display:grid;place-items:center;width:44px;min-height:44px;border-radius:50%;background:transparent;padding:0}.iconbtn:hover,.quiet:hover,.nav button:hover{background:#eae5d9}.iconbox{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:var(--yellow);flex:none}.iconbox.sleep{background:var(--mint)}.solid,.secondary,.quiet{min-height:44px;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px}.solid{background:var(--ink);color:white}.solid:hover{background:var(--green)}.solid:disabled{background:#e9e5da;color:var(--muted)}.secondary{background:var(--mint);color:#244a38}.secondary:hover{background:#cfe0cb}.quiet{background:transparent;color:var(--ink)}.full{width:100%}.stack{display:grid;gap:9px}.card{border-radius:17px;background:var(--surface);border:1px solid var(--line);padding:12px}.cardhead{display:flex;align-items:center;gap:9px;width:100%;text-align:left}.cardhead strong{font-size:14px;display:block;line-height:1.35}.cardhead .small{display:block;color:var(--muted);margin-top:3px}.grow{min-width:0;flex:1}.cardlink{min-height:44px;padding:0;background:transparent;border-radius:8px}.cardlink:hover strong{text-decoration:underline;text-underline-offset:3px}.choice{border-radius:17px;background:var(--surface);border:1px solid var(--line);padding:11px;width:100%;text-align:left}.choice[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.choice[aria-pressed=true] .indicator{background:var(--green);color:white;border-color:var(--green)}.indicator{display:grid;place-items:center;border:1px solid #7d8277;width:23px;height:23px;border-radius:50%;flex:none}.indicator .icon{width:15px;height:15px}.goal-select{display:flex;gap:6px;padding:0;margin:9px 0 0;border:0;min-inline-size:0}.goal-select button{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-size:12px;font-weight:750;padding:4px}.goal-select button[aria-pressed=true]{background:var(--mint);border-color:var(--green);color:#244a38}.setup-group{padding:0;margin:0;border:0;min-inline-size:0}.setup-group legend{width:100%;padding:0;margin:0 0 9px;font-size:15px;font-weight:800}.footer{padding:10px 17px 15px}.footer p{margin-bottom:7px}.note{color:var(--muted);font-size:12px}.textlink{background:transparent;min-height:44px;padding:0 7px;border-radius:8px;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:750}.textlink:hover{background:#eae5d9}
+.art{height:110px;margin:16px 0 17px;border-radius:17px;background:#f8d47d;position:relative;isolation:isolate;overflow:hidden}.art .sun{position:absolute;width:73px;height:73px;border-radius:50%;background:var(--orange);left:calc(50% - 36px);top:11px}.art .ground{position:absolute;left:-12%;width:124%;height:95px;bottom:-54px;border-radius:50% 50% 0 0;background:var(--green);transform:rotate(-7deg)}.art .path{position:absolute;left:-12%;width:124%;height:60px;bottom:5px;border-bottom:2px solid var(--paper);border-radius:50%;transform:rotate(-8deg)}.art .ray{position:absolute;left:19%;top:23px;transform:rotate(-18deg);width:14px;height:14px;border:solid var(--ink);border-width:0 0 2px 2px}.art .ray+ .ray{left:auto;right:19%;top:35px;transform:rotate(70deg)}
+.today-hero{position:relative;overflow:hidden;border-radius:19px;background:var(--orange);margin:13px 0 0;padding:14px 13px 13px;isolation:isolate}.today-hero .meta{position:relative;z-index:1;font-size:12px;font-weight:800}.today-hero .count{position:relative;z-index:1;font-size:37px;font-weight:800;line-height:1.05;letter-spacing:-.08em;margin:6px 0 5px}.today-hero .count span{font-size:20px;letter-spacing:-.04em}.today-hero p{position:relative;z-index:1;font-size:12px;max-width:16em}.orb{position:absolute;background:var(--yellow);width:115px;height:115px;right:-16px;bottom:-20px;border-radius:50%;z-index:0}.orb:after,.orb:before{content:"";position:absolute;border:1px solid var(--ink);width:145px;height:57px;top:28px;right:-8px;border-radius:50%;transform:rotate(-26deg)}.orb:before{top:40px;right:-1px}.actions{display:flex;gap:6px;margin-top:8px}.actions>*{flex:1}.today-note{margin-top:13px;border-left:3px solid var(--orange);padding:3px 0 3px 9px;font-size:12px;color:var(--muted)}.empty{background:var(--mint);padding:20px 13px;border-radius:16px;margin:14px 0}.empty p{margin-bottom:10px}
+.nav{min-height:62px;display:grid;grid-template-columns:1fr 1fr;padding:6px 11px 8px;gap:8px;border-top:1px solid var(--line);background:var(--paper)}.nav button{display:grid;place-items:center;align-content:center;border-radius:12px;min-height:46px;background:transparent;font-size:11px;padding:4px;gap:2px}.nav button[aria-current=page]{background:var(--mint);font-weight:800}.nav .icon{width:17px;height:17px}.detail-title{display:flex;align-items:center;gap:10px}.detail-title .iconbox{height:42px;width:42px}.goalblock{background:var(--yellow);border-radius:19px;padding:13px;margin-top:15px}.goalblock.sleep{background:var(--mint)}.goalblock .big{font-size:clamp(35px,15cqw,55px);font-weight:800;line-height:1.05;letter-spacing:-.08em;margin:4px 0}.goalblock .big span{font:750 15px/1.3 var(--font);letter-spacing:0;margin-left:4px}.goalblock p{font-size:12px}.goalblock .quiet{margin-top:7px;background:var(--surface);min-height:44px}.fallback{margin:11px 0}.fallback h3{font-size:13px}.fallback p{font-size:13px;color:var(--muted);margin-top:4px}.legend{display:flex;gap:4px 11px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:11px}.legend b{font-size:12px;color:var(--green);margin-right:2px}.week-total{margin-top:14px;background:var(--green);color:white;min-height:116px;border-radius:19px;padding:13px;position:relative;overflow:hidden;isolation:isolate}.week-total .big{font-size:43px;font-weight:800;line-height:1.05;letter-spacing:-.08em;margin:6px 0}.week-total .big span{font:750 15px var(--font);margin-left:5px;letter-spacing:0}.week-total p{font-size:12px}.week-total .bloom,.week-total .bloom:before,.week-total .bloom:after{position:absolute;width:77px;height:31px;border-radius:100%;background:var(--yellow);right:14px;top:43px;transform:rotate(-28deg);z-index:-1}.week-total .bloom:before,.week-total .bloom:after{content:"";right:0;top:0;transform:rotate(60deg)}.week-total .bloom:after{transform:rotate(120deg)}.week-card{padding:9px 10px}.week-card .cardhead{margin-bottom:6px}.week-card .iconbox{width:29px;height:29px;border-radius:8px}.week-card .icon{width:16px;height:16px}.week-card .tile{min-height:29px}.week-card .cardhead strong{font-size:13px}.week-card .sum{font-size:11px;color:var(--muted);text-align:right}.nudge{padding:12px;border-radius:16px;background:var(--mint);margin-top:12px}.nudge h3{font-size:14px}.nudge p{font-size:12px;color:var(--muted);margin-top:3px}.nudge .textlink{margin:0 -4px}.pulse{animation:appear 180ms ease-out}@keyframes appear{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.shade{border:0;background:var(--paper);color:var(--ink);border-radius:23px;width:min(400px,calc(100% - 28px));max-height:calc(100% - 28px);padding:19px;box-shadow:0 14px 68px #2228}.shade::backdrop{background:#1C1C1E83}.shade[open]{animation:appear 180ms ease-out}.shadehead{display:flex;align-items:center;justify-content:space-between;gap:8px}.shadehead h2{font-size:22px;letter-spacing:-.04em}.shade .stack{margin-top:12px}.shade .goal-select{margin-bottom:12px}.shade .close{margin-right:-9px}.shade .note{margin:5px 0 10px}.toast{position:fixed;z-index:2;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:white;border-radius:14px;padding:12px 15px;box-shadow:0 10px 35px #2225;font-size:13px}.toast:empty{display:none}
+.case{margin-top:65px;padding-top:28px;border-top:1px solid #c7c3b6;scroll-margin:20px}.case h2{font-size:clamp(30px,4vw,56px);letter-spacing:-.07em;line-height:1.15}.casegrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.case article{background:var(--paper);border:1px solid #d3cebf;padding:clamp(15px,2.5vw,30px);border-radius:20px}.case article h3{font-size:20px;margin-bottom:10px}.case article p,.case li,.case td,.case th{font-size:14px}.case article p+p{margin-top:9px}.case ul{margin:8px 0 0;padding-left:20px}.case li+li{margin-top:7px}.wide{grid-column:1/-1}.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.chip{padding:11px 9px;min-height:65px;border:1px solid #0003;border-radius:10px;font-size:12px}.chip span{display:block;font-family:Consolas,monospace;font-weight:750}.case table{border-collapse:collapse;width:100%;text-align:left}.case th,.case td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.case th:first-child{min-width:5em}.case tr:last-child td{border-bottom:0}.demo-key{margin:14px 1px 0;font-size:12px;color:var(--muted)}
+@media(max-width:1190px) and (min-width:761px){.board{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:23px}.phone{min-height:700px}.intro{padding-top:42px}}
+@media(max-width:760px){.shell{padding:0 14px 38px}.mast{min-height:57px}.intro{grid-template-columns:1fr;gap:9px;padding:29px 0 15px}.intro h1{font-size:48px}.intro .eyebrow{margin-bottom:6px}.intro p+p{margin-top:3px}.intro p{font-size:13px}.screen-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:450px;margin:0 auto 10px}.screen-picker button{padding:4px;min-height:44px;background:transparent;border-radius:10px;font-size:12px;font-weight:750}.screen-picker button[aria-current=true]{background:var(--ink);color:white}.board{max-width:450px;margin:auto;display:block}.board>section:not(.current){display:none}.board-label{display:none}.phone{min-height:0;border-radius:23px}.screenbody,.footer{padding-left:16px;padding-right:16px}.screenbar{min-height:57px;padding-left:16px;padding-right:16px}.case{margin-top:35px}.casegrid{grid-template-columns:1fr}.wide{grid-column:auto}.swatches{grid-template-columns:1fr 1fr}.case th,.case td{font-size:12px;padding:7px 5px}.demo-key{max-width:450px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+.week-card .sum{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}#week .screenbody>.days{margin-inline:11px}
+@media print{.shell{padding:0}.intro{padding-top:20px}.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.board>section{display:block!important;break-inside:avoid}.board-label{display:flex}.phone{min-height:680px;box-shadow:none}.screen-picker,.mast a,.toast{display:none}.case article{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Native-feeling controls: soft system surfaces, clear state changes, generous touch targets. */
+:root{--focus:#007aff;--board:#f0efeb;--paper:#f7f7f4;--surface:#fff;--ink:#1c1c1e;--muted:#696b70;--line:#deded8;--green:#2f674f;--mint:#e4eee6;--orange:#ff8b68;--yellow:#f9dda0;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{font-family:var(--font);background:radial-gradient(ellipse at 14% 2%,#ffffffb8,transparent 34%),var(--board);color:var(--ink);-webkit-font-smoothing:antialiased}
+.mast{position:sticky;top:0;z-index:20;min-height:72px;padding-inline:clamp(14px,2vw,28px);border:1px solid #ffffffa8;border-top:0;border-radius:0 0 18px 18px;background:#f6f6f2d9;backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 5px 20px #28271d0a}
+.mast a{min-height:46px;padding:0 16px;border:1px solid #deded8;border-radius:999px;background:#ffffff9c;color:var(--ink);transition:transform .18s ease,background .2s ease,box-shadow .2s ease}
+.mast a:hover,.mast a:focus-visible{background:#fff;box-shadow:0 5px 15px #25251c12}.mast a:active{transform:scale(.97)}
+.shell{max-width:1660px;padding-bottom:88px}
+.intro{padding-block:clamp(46px,6vw,78px) clamp(28px,3.5vw,46px);gap:clamp(24px,5vw,72px)}
+.intro .eyebrow{letter-spacing:.12em;color:var(--green)}
+.board{gap:clamp(14px,1.75vw,28px)}
+.board-label{margin-bottom:12px;font-size:13px;letter-spacing:-.01em}.board-label span{font-variant-numeric:tabular-nums;color:#858680}
+.phone{background:var(--paper);border:1px solid #d8d7d0;border-radius:30px;box-shadow:0 18px 38px -27px #22231845,0 1px 2px #1818110a;transition:transform .28s ease,box-shadow .28s ease}
+.phone:hover{transform:translateY(-3px);box-shadow:0 22px 42px -27px #22231852,0 1px 3px #1818110d}
+.screenbar{min-height:60px;background:#f7f7f2;border-bottom:1px solid #e8e7e1}
+.screenbar .muted{color:#777872}
+.mark{box-shadow:0 2px 7px #dd765033}
+.solid,.secondary,.quiet{min-height:46px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:-.01em;transition:transform .17s ease,background .2s ease,box-shadow .2s ease,color .2s ease}
+.solid{background:#2f674f;color:white;box-shadow:0 3px 8px #2f674f24}
+.solid:hover{background:#24553f;box-shadow:0 5px 14px #2f674f2a}
+.solid:active,.secondary:active,.quiet:active,.iconbtn:active,.choice:active,.goal-select button:active,.nav button:active,.screen-picker button:active,.textlink:active{transform:scale(.97)}
+.solid:disabled{background:#e5e5df;color:#90918a;box-shadow:none}
+.secondary{background:#e3eee5;color:#275b43}.secondary:hover{background:#d8e8dc}
+.quiet{background:#efefeb;color:#30322e}.quiet:hover,.iconbtn:hover,.nav button:hover{background:#e4e4de}
+.iconbtn{border:1px solid transparent;transition:transform .17s ease,background .2s ease,border-color .2s ease}
+.iconbtn:hover{border-color:#dbdbd4}
+.card{border-radius:18px;background:#fff;border-color:#e4e3dc;padding:13px;box-shadow:0 2px 8px #22231808}
+.cardlink{border-radius:12px}
+.cardlink:hover{background:#f5f5f1}.cardlink:hover strong{text-decoration:none}
+.choice{border-radius:18px;background:#fff;border-color:#e3e2dc;box-shadow:0 2px 8px #22231806;transition:transform .17s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.choice:hover{background:#fff;box-shadow:0 5px 14px #2223180d}
+.choice[aria-pressed=true]{background:#f1f7f1;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green),0 4px 12px #315a4610}
+.indicator{border-color:#a4a69d}
+.goal-select{gap:4px;padding:4px;border-radius:14px;background:#e8e8e3}
+.goal-select button{border-color:transparent;border-radius:10px;background:transparent;color:#454741;transition:transform .16s ease,background .2s ease,box-shadow .2s ease,color .2s ease}
+.goal-select button:hover{background:#ffffff80}
+.goal-select button[aria-pressed=true]{background:#fff;border-color:transparent;color:#244a38;box-shadow:0 1px 4px #25251b1c}
+.today-hero{border-radius:22px;background:linear-gradient(135deg,#ff9a75 0%,#ff8967 72%,#ff815e 100%);box-shadow:inset 0 1px #ffffff58,0 7px 18px #dc735023}
+.goalblock{border:1px solid #eed58f;border-radius:22px;background:linear-gradient(145deg,#fbe4ac,#f8d883);box-shadow:inset 0 1px #fff9}
+.goalblock.sleep{border-color:#d4e4d6;background:linear-gradient(145deg,#edf4eb,#dcebdc)}
+.week-total{border-radius:22px;background:linear-gradient(145deg,#396e56,#2e5e48);box-shadow:inset 0 1px #ffffff30,0 8px 18px #254a3822}
+.nav{min-height:68px;padding:8px 13px max(10px,env(safe-area-inset-bottom));gap:8px;border-top:1px solid #d9d9d2;background:#f7f7f2e8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav button{min-height:48px;border-radius:14px;color:#6c6e68;transition:transform .16s ease,background .2s ease,color .2s ease}
+.nav button[aria-current=page]{background:#e5eee5;color:#275b43;font-weight:750}
+.screen-picker{padding:4px;border:1px solid #deded8;border-radius:14px;background:#e7e7e2;box-shadow:inset 0 1px #ffffffb8}
+.screen-picker button{border:1px solid transparent;border-radius:10px;color:#666861;transition:transform .16s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.screen-picker button[aria-current=true]{background:#fff;color:#22251f;box-shadow:0 1px 4px #25251b1c}
+.textlink{min-height:44px;padding-inline:12px;border-radius:999px;color:#2f674f;text-decoration:none;transition:transform .17s ease,background .2s ease}
+.textlink:hover{background:#e8efe7;text-decoration:underline;text-underline-offset:3px}
+.shade{border:1px solid #ffffffa8;border-radius:28px;background:#f8f8f3ed;backdrop-filter:blur(26px) saturate(1.25);-webkit-backdrop-filter:blur(26px) saturate(1.25);box-shadow:0 22px 80px #14161030}
+.shade::backdrop{background:#171a1780;backdrop-filter:blur(4px)}
+.shade .stack{gap:10px}
+.shade .secondary,.shade .quiet{min-height:50px;border-radius:14px}
+.demo-key{border-color:#d9d8d0;color:#777872}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:760px){.mast{min-height:58px;border-radius:0 0 14px 14px}.mast a{min-height:44px;padding-inline:13px}.intro{padding-top:31px}.phone{border-radius:26px}.screen-picker{gap:3px;margin-bottom:13px}.screen-picker button{font-size:11px}.nav{border-radius:0 0 23px 23px}}
+@media(prefers-reduced-motion:reduce){.phone,.mast a,.solid,.secondary,.quiet,.iconbtn,.choice,.goal-select button,.nav button,.screen-picker button,.textlink{transition:none!important}.phone:hover{transform:none}button:active,a:active{transform:none!important}}
+/* Warm translucent glass direction, inspired by iOS materials and the supplied reference. */
+body{position:relative;min-height:100vh;background:radial-gradient(ellipse 34% 42% at 8% 27%,#b5a38b72,transparent 74%),radial-gradient(ellipse 34% 46% at 95% 32%,#a4b0b979,transparent 72%),radial-gradient(ellipse 26% 31% at 78% 85%,#efa35b4d,transparent 74%),linear-gradient(125deg,#c8c1b6 0%,#eee9de 28%,#d4d1cc 61%,#e8dfd0 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.38;background:radial-gradient(ellipse at 24% 48%,#fff9 0,transparent 38%),linear-gradient(115deg,transparent 28%,#fff3 40%,transparent 52%),radial-gradient(ellipse at 91% 11%,#fff9,transparent 21%);mix-blend-mode:screen}
+.shell{position:relative;z-index:1}
+.mast{border-color:#ffffffa8;background:#f5f2eb68;box-shadow:0 8px 26px #39352d12,inset 0 1px #ffffffaa}
+.mast a{background:#ffffff59;border-color:#ffffffa8;box-shadow:inset 0 1px #ffffffa8,0 4px 16px #322a1e0a;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.intro .eyebrow{color:#705b46}
+.board-label{color:#27241f;text-shadow:0 1px #ffffff92}
+.board-label span{color:#544e45}
+.phone{isolation:isolate;background:linear-gradient(142deg,#fff9 0%,#fff7 28%,#f9f4e88c 64%,#ffffff63 100%);border:1px solid #ffffffcb;backdrop-filter:blur(28px) saturate(1.55);-webkit-backdrop-filter:blur(28px) saturate(1.55);box-shadow:0 22px 48px -27px #29241c65,0 5px 18px #fff5,inset 0 1px #fff,inset 0 0 0 1px #ffffff46}
+.phone:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,#ffffff6e 0%,transparent 24%,#ffffff18 43%,transparent 67%,#e8d6bd22 100%)}
+.phone:hover{box-shadow:0 27px 54px -26px #29241c72,0 8px 21px #fff7,inset 0 1px #fff,inset 0 0 0 1px #ffffff64}
+.screenbar{background:#ffffff42;border-bottom-color:#ffffff68;backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35)}
+.screenbar .muted,.lead,.sectionline span{color:#57534d}
+.iconbox{border:1px solid #ffffffa3;box-shadow:inset 0 1px #ffffffa8,0 4px 12px #6a4d2520}
+.iconbox.sleep{background:#e3eee5b8}
+.card{background:linear-gradient(145deg,#ffffffa8,#ffffff75);border-color:#ffffffbb;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 22px #49423512,inset 0 1px #ffffffc9}
+.cardlink:hover{background:#ffffffa8}
+.choice{background:#ffffff75;border-color:#ffffffc9;backdrop-filter:blur(20px) saturate(1.45);-webkit-backdrop-filter:blur(20px) saturate(1.45);box-shadow:0 7px 20px #52422b0d,inset 0 1px #fff}
+.choice:hover{background:#ffffffa0;box-shadow:0 10px 25px #52422b18,inset 0 1px #fff}
+.choice[aria-pressed=true]{background:linear-gradient(140deg,#fff9,#e9f1e8c9);border-color:#47715b;box-shadow:inset 0 0 0 1px #47715b,0 8px 20px #315a4620}
+.indicator{background:#ffffffaa;border-color:#ffffffd0;box-shadow:inset 0 1px #fff}
+.indicator:has(.icon){box-shadow:0 3px 9px #315a4630}
+.goal-select{background:#aaa69c43;border:1px solid #ffffff76;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px #ffffffaa}
+.goal-select button{color:#48443c}
+.goal-select button[aria-pressed=true]{background:linear-gradient(145deg,#ffffffed,#fffdf5b8);border-color:#ffffffda;box-shadow:0 3px 10px #443a2a24,inset 0 1px #fff}
+.solid,.secondary,.quiet{box-shadow:inset 0 1px #ffffff33;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.solid{background:linear-gradient(145deg,#315f4b,#234a39);box-shadow:0 6px 16px #234a3935,inset 0 1px #ffffff45}
+.solid:hover{background:linear-gradient(145deg,#3c7259,#295740);box-shadow:0 9px 20px #234a3940,inset 0 1px #ffffff55}
+.secondary{background:linear-gradient(145deg,#edf5e9db,#dceaddc9);border:1px solid #ffffffb0;box-shadow:inset 0 1px #fff,0 4px 12px #315a4610}
+.secondary:hover{background:linear-gradient(145deg,#f5faef,#dfeddf)}
+.quiet{background:#ffffff80;border:1px solid #ffffffa8;box-shadow:inset 0 1px #fff,0 3px 10px #3833260b}
+.quiet:hover,.iconbtn:hover,.nav button:hover{background:#ffffffca}
+.iconbtn{background:#ffffff5c;border:1px solid #ffffff86;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffffa8,0 4px 12px #40352512}
+.today-hero{background:linear-gradient(130deg,#ffac7bc7,#ff875ec9 62%,#f6a262b8);border:1px solid #ffffff9e;backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45);box-shadow:0 12px 28px #a85d3130,inset 0 1px #fff9}
+.today-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(125deg,#ffffff50,transparent 39%,#ffffff12 72%)}
+.orb{background:#f8d77ca8;border:1px solid #ffffff96;box-shadow:inset 0 1px #fff9,0 5px 18px #8f5c3030;backdrop-filter:blur(5px)}
+.goalblock{border-color:#ffffffb8;background:linear-gradient(137deg,#ffe4a6cf,#f6d27ebd);box-shadow:inset 0 1px #fff,0 9px 22px #92703a1b;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.goalblock.sleep{border-color:#ffffffbf;background:linear-gradient(137deg,#f0f6eacb,#d8e9d8c9)}
+.goalblock .quiet{background:#ffffffa6}
+.week-total{border:1px solid #ffffff80;background:linear-gradient(135deg,#3d7459e8,#244a39e6);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px #ffffff68,0 12px 26px #294c3938}
+.week-total .bloom,.week-total .bloom:before,.week-total .bloom:after{background:#f9d77bd4;filter:drop-shadow(0 3px 8px #f5c66b6b)}
+.tile{background:#ffffff7a;border:1px solid #ffffffa6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px #fff9}
+.tile.done{background:#315a46e8;border-color:#ffffff8a;color:#fff}
+.tile.light{background:#f9d77be8;border-color:#ffffffa8}
+.tile.rest{background:#ffffff9e;border-color:#66816b}
+.tile.future{background:#ffffff46;border-color:#ffffffa6}
+.tile.none{background:#d5d1c887;border-color:#ffffff68}
+.nav{border-top-color:#ffffffae;background:#f7f5ef94;backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:0 -6px 22px #3731260b}
+.nav button{color:#53534e}
+.nav button[aria-current=page]{background:#ffffffb8;color:#28563f;box-shadow:0 3px 12px #34302218,inset 0 1px #fff}
+.screen-picker{background:#918c8140;border-color:#ffffffa8;backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px #fff9,0 5px 18px #3b34251a}
+.screen-picker button{color:#514c43}
+.screen-picker button[aria-current=true]{background:#fffdf1d9;box-shadow:0 4px 12px #3d352418,inset 0 1px #fff}
+.shade{background:linear-gradient(145deg,#fffdf2f2,#f2eee2e8);border-color:#ffffffd0;backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);box-shadow:0 25px 90px #1d1c1880,inset 0 1px #fff}
+.shade::backdrop{background:#26252273;backdrop-filter:blur(9px)}
+.nudge{border:1px solid #ffffffb8;background:linear-gradient(140deg,#eff5e9c7,#dce9d9b8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px #fff9,0 7px 18px #315a4610}
+.textlink{background:#ffffff63;border:1px solid #ffffff9c;box-shadow:inset 0 1px #fff9}
+.textlink:hover{background:#ffffffc7}
+.case{border-top-color:#ffffffa6}
+.case article{background:linear-gradient(145deg,#ffffff9c,#f7f5ed83);border-color:#ffffffb8;backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);box-shadow:0 12px 30px #4b463912,inset 0 1px #ffffffc9}
+.chip{border-color:#ffffffb8;box-shadow:inset 0 1px #ffffffb8,0 4px 12px #28251e12}
+.toast{background:#20231ee8;border:1px solid #ffffff36;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 34px #2225,inset 0 1px #ffffff32}
+.demo-key{color:#514d46}
+@media(max-width:760px){body{background-attachment:scroll}.phone{backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4)}.nav{background:#f7f5efa8}}
+@media(prefers-reduced-motion:reduce){body:before{display:none}.phone,.phone:hover{transform:none;transition:none}}
+/* Give the illustrations themselves the same translucent glass finish as their panels. */
+.art{isolation:isolate;background:linear-gradient(145deg,#ffedca63,#f8d47d43 54%,#e8d8be6b);border:1px solid #ffffffc9;box-shadow:inset 0 1px #fff,0 9px 24px #6b593918;backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
+.art:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(124deg,#ffffff91 0%,#ffffff20 24%,transparent 46%,#fff4 76%,transparent 100%);mix-blend-mode:screen}
+.art .sun{z-index:1;background:radial-gradient(circle at 32% 27%,#fffce4 0%,#fff3bd 12%,#ffd18ba8 30%,#ff9a54dc 55%,#ff733f99 79%,#fff2 100%);border:1px solid #ffffffd9;box-shadow:inset 0 2px 5px #fff, inset -9px -12px 20px #c8603b44,0 7px 22px #dc743a59,0 0 34px #ffab646b;filter:saturate(1.06)}
+.art .sun:after{content:"";position:absolute;left:15%;top:11%;width:33%;height:21%;border-radius:50%;background:linear-gradient(180deg,#fffedebf,#fff7 65%,transparent);filter:blur(4px);transform:rotate(-32deg)}
+.art .ground{z-index:2;background:linear-gradient(165deg,#e6f0d887 0%,#94b7a2bd 23%,#315a46ec 78%);border:1px solid #ffffffd1;border-bottom:0;box-shadow:inset 0 2px 3px #ffffffb3,inset 0 -12px 20px #0f362a50,0 -3px 14px #ffffff5c;backdrop-filter:blur(13px) saturate(1.25);-webkit-backdrop-filter:blur(13px) saturate(1.25)}
+.art .path{z-index:3;border-bottom:2px solid #fffdf0e8;filter:drop-shadow(0 1px 4px #ffffffa8);opacity:.94}
+.art .ray{z-index:4;border-color:#242821a8;filter:drop-shadow(0 1px 2px #ffffffa6)}
+.today-hero .orb{background:radial-gradient(circle at 32% 25%,#fffdeabf 0%,#fff4c27d 13%,#f9dc98af 27%,#ffc37ba8 46%,#f39550dd 72%,#ffefe327 100%);border:1px solid #ffffffd9;box-shadow:inset 0 2px 5px #fff,inset -8px -12px 20px #b65e3638,0 8px 22px #a6542e59,0 0 38px #ffb36c8c;backdrop-filter:blur(4px) saturate(1.2);-webkit-backdrop-filter:blur(4px) saturate(1.2)}
+.today-hero .orb:before,.today-hero .orb:after{border-color:#fff9;box-shadow:0 0 7px #fff8,inset 0 1px #ffffff9c}
+.week-total .bloom,.week-total .bloom:before,.week-total .bloom:after{background:radial-gradient(ellipse at 34% 25%,#fffde5 0%,#fff4cae8 19%,#f8d889df 54%,#f6b960bd 82%,#fff2 100%);border:1px solid #ffffffcf;box-shadow:inset 0 2px 4px #fff,inset -4px -5px 10px #b56a3740,0 4px 15px #ffcf7959;backdrop-filter:blur(7px) saturate(1.25);-webkit-backdrop-filter:blur(7px) saturate(1.25)}
+.iconbox,.mark{background:linear-gradient(145deg,#fff5d89c,#f7d77ba8);border-color:#ffffffd1;box-shadow:inset 0 1px #fff,0 4px 12px #71552a25}
+.iconbox.sleep{background:linear-gradient(145deg,#ffffffbc,#d9eadbbd)}
+.iconbox .icon{filter:drop-shadow(0 1px 1px #ffffffa8)}
+/* Refined clear-glass highlights: glass artwork stays luminous while labels remain on regular, readable surfaces. */
+.art{background:radial-gradient(ellipse at 50% 86%,#d8e7df4a,transparent 46%),linear-gradient(135deg,#ffffff2e,#f8d47d25 52%,#e8d8be3e);border-color:#ffffffed;box-shadow:inset 0 1px #fff,inset 0 0 22px #ffffff45,0 10px 25px #58472b1c}
+.art:before{background:linear-gradient(118deg,#ffffffb0 0%,#ffffff32 15%,transparent 39%,#ffffff1b 58%,#fff7 82%,transparent 100%);opacity:.84}
+.art .sun{background:radial-gradient(circle at 31% 24%,#fffde8c9 0%,#fff4d18c 11%,#ffe1b56b 25%,#ffb36b8f 43%,#fa895b9e 65%,#f182552e 84%,#fff2 100%);border-color:#ffffffed;box-shadow:inset 0 2px 6px #fff,inset 8px 4px 18px #fff3,inset -10px -14px 21px #b653342e,0 5px 15px #c9673d38,0 0 29px #ffb36c66;backdrop-filter:blur(1px) saturate(1.1);-webkit-backdrop-filter:blur(1px) saturate(1.1)}
+.art .sun:before{content:"";position:absolute;right:12%;top:18%;width:14%;height:7%;border-radius:50%;background:#fff9;filter:blur(2px);transform:rotate(42deg)}
+.art .sun:after{left:12%;top:9%;width:37%;height:20%;background:linear-gradient(180deg,#fffdebd9,#ffffff58 58%,transparent);filter:blur(3px);transform:rotate(-32deg)}
+.art .ground{background:linear-gradient(165deg,#eef7e567 0%,#a9c7b289 21%,#6e9b83b5 48%,#315a46d4 88%);border-color:#ffffffed;box-shadow:inset 0 2px 4px #ffffffdc,inset 0 -12px 22px #0f362a3d,0 -3px 14px #ffffff84,0 5px 15px #315a4624;backdrop-filter:blur(9px) saturate(1.18);-webkit-backdrop-filter:blur(9px) saturate(1.18)}
+.art .ground:after{content:"";position:absolute;left:9%;right:8%;top:9%;height:1px;background:linear-gradient(90deg,transparent,#ffffffe8 24%,#ffffff73 72%,transparent);transform:rotate(-7deg);filter:drop-shadow(0 1px 3px #fff)}
+.art .path{border-bottom-color:#fffef2;filter:drop-shadow(0 1px 3px #fff) drop-shadow(0 0 8px #fff8)}
+.today-hero{background:linear-gradient(132deg,#ffbf8c78,#ff875e82 62%,#f6a26274);border-color:#ffffffdc;box-shadow:0 12px 28px #a85d3126,inset 0 1px #fffe,inset 0 0 19px #ffffff2b}
+.today-hero:after{background:linear-gradient(125deg,#ffffff70,transparent 35%,#ffffff24 66%,transparent 90%)}
+.today-hero .orb{background:radial-gradient(circle at 31% 23%,#fffde8df 0%,#fff5d398 10%,#fbe5ba82 24%,#ffc78291 42%,#f49a5db0 65%,#ec804f62 82%,#fff2 100%);border-color:#fffffff2;box-shadow:inset 0 2px 6px #fff,inset 8px 4px 15px #fff4,inset -8px -12px 18px #b65e362b,0 7px 18px #a6542e42,0 0 34px #ffb36c7a}
+.today-hero .orb:after,.today-hero .orb:before{border-color:#fffde2c9;box-shadow:0 0 7px #fff,inset 0 1px #ffffffc9}
+.goalblock{background:linear-gradient(135deg,#fff0c47c,#f6d27e86);border-color:#ffffffdf;box-shadow:inset 0 1px #fff,inset 0 0 18px #ffffff48,0 9px 22px #92703a16}
+.goalblock.sleep{background:linear-gradient(137deg,#f8fff077,#d8e9d88a);border-color:#ffffffeb}
+.week-total{background:linear-gradient(135deg,#477c61dc,#244a39e0);border-color:#ffffffba;box-shadow:inset 0 1px #ffffffa8,inset 0 0 18px #ffffff18,0 12px 26px #294c3930}
+.week-total .bloom,.week-total .bloom:before,.week-total .bloom:after{background:radial-gradient(ellipse at 32% 22%,#fffde8ee 0%,#fff4d5b3 18%,#f8d889af 48%,#f6b96082 76%,#fff2 100%);border-color:#ffffffef;box-shadow:inset 0 2px 5px #fff,inset 4px 3px 9px #ffffff66,inset -4px -5px 10px #b56a3724,0 4px 14px #ffcf7940}
+.iconbox,.mark{background:linear-gradient(145deg,#fff9e0a8,#f7d77b7a);border-color:#ffffffed;box-shadow:inset 0 1px #fff,0 4px 11px #71552a1d}
+.iconbox.sleep{background:linear-gradient(145deg,#ffffffd4,#d9eadb91)}
+@media(prefers-reduced-transparency:reduce), (prefers-contrast:more){
+ .phone{background:#f7f7f4f2;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .card,.choice,.screenbar,.nav,.shade{background:#fffefa;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .art{background:#f4e7cb}
+ .art .sun{background:radial-gradient(circle at 32% 25%,#fff1c8,#ff9a54);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .art .ground{background:linear-gradient(165deg,#9db5a4,#315a46);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .today-hero{background:#ff9a6b}
+ .today-hero .orb{background:radial-gradient(circle at 32% 25%,#fff1c8,#f39550);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .goalblock{background:#f8d883}.goalblock.sleep{background:#e4eee6}
+ .week-total{background:#2f674f}
+ .week-total .bloom,.week-total .bloom:before,.week-total .bloom:after{background:#f9dda0}
+}
+@media(prefers-reduced-motion:reduce){.art:before,.art .sun:after{filter:none}}
+
+/* iOS-style frosted controls across the interactive habit prototype. */
+.mast>a,.screen-picker button,.iconbtn,.solid,.secondary,.quiet,.cardhead,.choice,.goal-select button,.nav button,.textlink{
+ border:1px solid #ffffffb5;
+ background:linear-gradient(145deg,#ffffffb5,#ffffff72 58%,#fff9);
+ box-shadow:inset 0 1px #fff, inset 0 -1px #ffffff6b, 0 5px 14px #57503b12;
+ backdrop-filter:blur(16px) saturate(1.35);
+ -webkit-backdrop-filter:blur(16px) saturate(1.35);
+ transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .18s ease,color .22s ease;
+}
+.mast>a{padding:0 14px;border-radius:999px;text-decoration:none}
+.screen-picker button{border-radius:12px}
+.iconbtn{border-color:#ffffffd9;background:linear-gradient(145deg,#ffffffba,#ffffff6e);box-shadow:inset 0 1px #fff,0 5px 14px #55503d1c}
+.solid{border-color:#ffffff73;background:linear-gradient(145deg,#373d3aeb,#1c211fee);box-shadow:inset 0 1px #ffffff70,0 6px 16px #12171325;color:#fff}
+.secondary{border-color:#ffffffc9;background:linear-gradient(145deg,#f5fbf2d9,#cfe3d0b8);box-shadow:inset 0 1px #fff,0 5px 14px #315a4614;color:#244a38}
+.quiet,.textlink{border-color:#ffffffc7;background:linear-gradient(145deg,#ffffff9c,#ffffff55);color:var(--ink)}
+.textlink{text-decoration:none}
+.cardhead{border-color:#ffffffae;background:linear-gradient(145deg,#ffffff9c,#ffffff4d);border-radius:13px}
+.choice{border-color:#ffffffc2;background:linear-gradient(145deg,#ffffffaa,#ffffff53);box-shadow:inset 0 1px #fff,0 5px 14px #4e47390d}
+.choice[aria-pressed=true]{border-color:#315a46d9;background:linear-gradient(145deg,#f4faf0d9,#dcebdcb3);box-shadow:inset 0 1px #fff,inset 0 0 0 1px #315a4638,0 7px 18px #315a4614}
+.goal-select button{border-color:#ffffffc9;background:linear-gradient(145deg,#ffffffbd,#ffffff68);box-shadow:inset 0 1px #fff,0 4px 12px #514b3c0c}
+.goal-select button[aria-pressed=true],.nav button[aria-current=page]{border-color:#315a46aa;background:linear-gradient(145deg,#edf6e9df,#d6e7d2c2);box-shadow:inset 0 1px #fff,0 5px 15px #315a461c;color:#244a38}
+.nav button{border-color:#ffffff8a;background:linear-gradient(145deg,#ffffff78,#ffffff32)}
+.mast>a:hover,.screen-picker button:hover,.iconbtn:hover,.solid:not(:disabled):hover,.secondary:hover,.quiet:hover,.cardhead:hover,.choice:hover,.goal-select button:hover,.nav button:hover,.textlink:hover{
+ border-color:#ffffff;
+ background:linear-gradient(145deg,#ffffffdf,#ffffffa1 58%,#ffffffb8);
+ box-shadow:inset 0 1px #fff,0 9px 20px #514a371c;
+ transform:translateY(-1px);
+}
+.solid:not(:disabled):hover{background:linear-gradient(145deg,#4b524e,#252b28);color:#fff}
+.secondary:hover{background:linear-gradient(145deg,#f7fff5,#dcebd9);color:#244a38}
+.choice[aria-pressed=true]:hover,.goal-select button[aria-pressed=true]:hover,.nav button[aria-current=page]:hover{background:linear-gradient(145deg,#f4fbf0,#d8e9d4);border-color:#315a46}
+.mast>a:active,.screen-picker button:active,.iconbtn:active,.solid:not(:disabled):active,.secondary:active,.quiet:active,.cardhead:active,.choice:active,.goal-select button:active,.nav button:active,.textlink:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #315a46;outline-offset:3px;box-shadow:0 0 0 5px #ffffffc9,0 7px 20px #315a4624}
+button:disabled{opacity:.48;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(prefers-reduced-motion:reduce){.mast>a,.screen-picker button,.iconbtn,.solid,.secondary,.quiet,.cardhead,.choice,.goal-select button,.nav button,.textlink{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="m6 21 4-6 2-5m0 0 3 3 4 1m-7-4-3-1-3 3m5 3 4 2 1 4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/><path d="M17 4v4m-2-2h4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="calendar-icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4m8-4v4M8 15h2m4 0h2"/></symbol><symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<main class="shell">
+ <header class="mast"><div class="wordmark"><span class="mark" aria-hidden="true"><i></i></span>有节 <span class="muted small">· 习惯管理 App</span></div><a href="#case">设计说明 ↓</a></header>
+ <div class="intro"><div><div class="eyebrow">Daily Rhythm / 自发概念项目</div><h1>小步，<span>有节。</span></h1></div><div><p>为刚入职、生活节奏正在变化的年轻职场人设计。用可调整的运动与睡眠目标，逐步找到自己的日常节奏。</p><p>可点击原型 · 以周六为演示日</p></div></div>
+ <nav class="screen-picker" aria-label="原型页面"><button data-route="setup">初次设置</button><button data-route="today">今日计划</button><button data-route="detail">习惯详情</button><button data-route="week">每周回顾</button></nav>
+ <div id="board" class="board">
+  <section data-screen="setup" aria-label="初次设置"><div class="board-label">初次设置 <span class="mono">01</span></div><div class="phone" id="setup"></div></section>
+  <section data-screen="today" aria-label="今日计划"><div class="board-label">今日计划 <span class="mono">02</span></div><div class="phone" id="today"></div></section>
+  <section data-screen="detail" aria-label="习惯详情"><div class="board-label">习惯详情 <span class="mono">03</span></div><div class="phone" id="detail"></div></section>
+  <section data-screen="week" aria-label="每周回顾"><div class="board-label">每周回顾 <span class="mono">04</span></div><div class="phone" id="week"></div></section>
+ </div>
+ <div class="demo-key">演示记录仅在当前打开的页面中保留。<button class="textlink" data-tomorrow>模拟进入下一天 →</button></div>
+ <section id="case" class="case" aria-labelledby="case-title">
+  <div class="eyebrow">Design Notes</div><h2 id="case-title">产品与设计说明</h2>
+  <div class="casegrid">
+   <article><h3>定位与场景</h3><p>有节是一款为刚入职的年轻职场人设计的习惯管理 App，通过小而可调的运动与睡眠目标，让用户在排期变化时也能持续建立自己的生活节奏。</p><p>例如，周六加班后，用户把原定 10 分钟的散步改成 3 分钟，或为今天选一次休息。下次打开时查看当天安排，周回顾保留发生过的每一次行动。</p></article>
+   <article><h3>信息架构与关键流程</h3><ul><li>首次入口为初次设置。常驻导航包括今日和回顾；习惯详情从今日卡片进入。</li><li>首次使用 → 选择运动或睡眠，可选两项 → 设定起步目标 → 查看今天。</li><li>忙碌的一天 → 查看今日 → 完成原目标、做轻量版或选择休息 → 次日继续。</li><li>查看本周记录 → 查看习惯详情 → 保存新目标。修改只影响未记录的安排，已有记录保留原目标。</li></ul></article>
+   <article class="wide"><h3>视觉系统</h3>
+    <div class="swatches" aria-label="色彩样板"><div class="chip" style="background:var(--paper)">奶油底 <span>#F7F7F4</span></div><div class="chip" style="background:var(--surface)">卡片底 <span>#FFFFFF</span></div><div class="chip" style="background:var(--orange)">日照橙 <span>#FF8B68</span></div><div class="chip" style="background:var(--yellow)">暖黄 <span>#F9DDA0</span></div><div class="chip" style="background:var(--mint)">浅叶绿 <span>#E4EEE6</span></div><div class="chip" style="background:var(--green);color:white">深叶绿 <span>#2F674F</span></div><div class="chip" style="background:var(--ink);color:white">正文墨色 <span>#1C1C1E</span></div><div class="chip" style="background:var(--focus);color:white">焦点蓝 <span>#007AFF</span></div></div>
+    <p>用大标题、紧凑字距和宽松正文区分阅读层级。页面标题 27–42 px，核心数字 37–55 px，区块标题 14–15 px，正文与按钮 13–14 px，辅助标签 11–12 px。中文采用系统无衬线，数字使用等宽字以避免数值变化时跳动。</p><p>间距以 4 px 为基础，辅以 6–10 px 紧凑间距、12–20 px 内容间距和 24 px 以上的分区留白。按钮最小触高 44 px，常规圆角 12 px。主操作使用深叶绿实底并具备按压反馈，次操作采用浅叶绿底，文字动作保持可识别的点击区域。导航通过半透明系统材质与圆角分组区分层级。图标采用 24 格视口、1.8 px 线宽，和文字或可读名称搭配。</p><p>日历格用 ✓、轻、休、空白格和短横区分完成、轻量、休息、无记录及未到日期。回顾统计完成和轻量活动，休息单独呈现。正文墨色搭配暖底，深绿搭配白字。键盘焦点使用 3 px 蓝色外框，弹窗关闭后恢复焦点，更新由读屏播报。系统减少动态效果开启时，界面状态即时切换。</p>
+   </article>
+   <article class="wide"><h3>页面状态与动效</h3><table><thead><tr><th scope="col">页面</th><th scope="col">主要交互状态</th><th scope="col">动效建议</th></tr></thead><tbody>
+    <tr><td>初次设置</td><td>未选择时提示至少选一项。选中后出现对应目标刻度，最后确认计划。</td><td>选择框与目标区域可用 160 ms 淡入，确认后直接进入今日。</td></tr>
+    <tr><td>今日计划</td><td>待记录、已完成、轻量版、休息、撤销记录和未设目标。昨天无记录时，今天照常出现。</td><td>记录成功时计数与状态文字用 180 ms 淡入，播报简短确认。</td></tr>
+    <tr><td>习惯详情</td><td>显示目标和历史，支持调整或取消。当天已记时，新目标用于后续未记录的安排。</td><td>调整弹窗用 180 ms 淡入和 4 px 位移，关闭时恢复触发按钮的焦点。</td></tr>
+    <tr><td>每周回顾</td><td>有记录时分项显示；无活动或无记录时给出相应文案；可以进入详情调整目标。</td><td>日期格与数值更新可用 180 ms 淡入。保留同一阅读顺序。</td></tr>
+   </tbody></table></article>
+   <article><h3>作品集案例 · 自发概念项目</h3><p>我设计了「有节」，一款面向刚入职年轻职场人的习惯管理 App 概念。以加班和通勤变化为场景，我从运动与睡眠切入，为用户提供小目标、轻量版和休息三种当日选择。今日页让记录一步可达，习惯详情允许随时调整，周回顾用带符号的日历格保留不同节奏。暖橙、奶油白和深叶绿配合大字与几何图形，让记录反馈在保持清晰的同时带有日常感；暖调磨砂玻璃通过背景模糊、细描边、内高光与柔和折射建立界面层次，重要信息始终清晰。</p></article>
+   <article><h3>待验证的假设</h3><ul><li>在忙碌时提供轻量版和休息，可能让用户更容易在下次打开时继续。</li><li>「轻量版」与「休息」是否容易区分，以及周回顾的符号和统计口径是否符合用户预期，需要通过可用性任务检验。</li></ul><p>本项目的原型记录用于展示交互。研究、可用性测试和业务效果尚待验证。</p></article>
+  </div>
+ </section>
+</main>
+<dialog id="dialog" class="shade" aria-labelledby="dialog-title"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"></use></svg>`;
+const habits = {
+  walk: { category:'运动', name:'饭后散步', options:['5','10','15'], unit:'分钟', light:'散步 3 分钟', short:'3 分钟', cue:'晚饭后，出门或在室内走一走。', lightCue:'今天比较忙，走 3 分钟也可以记下来。' },
+  sleep:{ category:'睡眠', name:'睡前放下手机', options:['5','10','15'], unit:'分钟', light:'睡前放下手机 2 分钟', short:'2 分钟', cue:'准备睡觉时，把手机放到手够不到的地方。', lightCue:'今晚先试试睡前 2 分钟把手机放在一边。' }
+};
+const views = ['setup','today','detail','week'];
+const keys = Object.keys(habits);
+const goals = {walk:'10',sleep:'10'};
+const initial = (state, goal='10') => ({state,goal});
+const demoHistory = {walk:[initial('done'),initial('rest'),initial('light'),null,initial('done')],sleep:[initial('done'),null,initial('light'),initial('done'),null]};
+const state = {screen:'setup',detail:'walk',draft:{walk:true,sleep:true},draftGoals:{...goals},goals:{...goals},active:[...keys],history:demoHistory,today:{walk:null,sleep:initial('done')},day:5,started:false};
+const names = {done:'已完成',light:'轻量版',rest:'休息',none:'无记录',future:'未到'};
+const symbols = {done:'✓',light:'轻',rest:'休',none:'',future:'–'};
+const weekdays = ['周一','周二','周三','周四','周五','周六','周日'];
+const dialog = document.getElementById('dialog');
+let toastTimer, dialogHabit, tempGoal, returnFocus;
+const brand = `<span class="wordmark"><span class="mark" aria-hidden="true"><i></i></span>有节</span>`;
+const iconBox = id => `<span class="iconbox ${id}">${icon(id === 'walk' ? 'walk' : 'moon')}</span>`;
+const routeButton = (route,label) => `<button class="quiet" data-route="${route}">${label}</button>`;
+const dayIndex = () => state.day % 7;
+const shortDate = offset => new Date(Date.UTC(2026,10,30+offset)).toISOString().slice(5,10).replace('-','.');
+const dateLabel = () => `${shortDate(state.day)} / ${weekdays[dayIndex()]}`;
+const goalLabel = (id,value) => id === 'walk' ? `${value} 分钟散步` : `睡前 ${value} 分钟放下手机`;
+const nav = page => `<nav class="nav" aria-label="${page === 'today' ? '今日页' : '回顾页'}主导航"><button data-route="today" ${page==='today'?'aria-current="page"':''}>${icon('sun')}今日</button><button data-route="week" ${page==='week'?'aria-current="page"':''}>${icon('calendar-icon')}回顾</button></nav>`;
+const head = (start,end='') => `<div class="screenbar">${start}<span class="mono muted">${end}</span></div>`;
+const back = route => `<button class="iconbtn" data-route="${route}" aria-label="返回${route==='week'?'每周回顾':'今日计划'}">${icon('back')}</button>`;
+const title = value => `<h2 tabindex="-1">${value}</h2>`;
+const recordText = (id, record) => ({done:`已完成 · ${record?.goal} 分钟`,light:`轻量版 · ${habits[id].short}`,rest:'安排了休息'})[record?.state];
+const records = id => [...state.history[id].slice(state.day-dayIndex()),state.today[id],...Array(6-dayIndex()).fill('future')];
+const isAction = record => record && ['done','light'].includes(record.state);
+const rail = (id, withDays=true) => `<div ${withDays?'':'aria-label="从周一到周日"'}>${withDays?`<div class="rail days" aria-hidden="true">${weekdays.map(x=>`<span>${x.at(-1)}</span>`).join('')}</div>`:''}<div class="rail" role="list" aria-label="${habits[id].name}本周记录">${records(id).map((entry,i)=>{const key=entry==='future'?'future':entry?.state||'none'; return `<span class="tile ${key}" role="listitem"><span class="sr">${weekdays[i]} ${entry&&entry!=='future'?recordText(id,entry):names[key]}</span><span aria-hidden="true">${symbols[key]}</span></span>`}).join('')}</div></div>`;
+const legend = `<div class="legend"><span><b>✓</b>完成</span><span><b>轻</b>轻量</span><span><b>休</b>休息</span><span>空格 无记录</span><span>– 未到</span></div>`;
+function options(id, selected, mode){return `<fieldset class="goal-select"><legend class="sr">${habits[id].name}目标时长</legend>${habits[id].options.map(value=>`<button aria-pressed="${selected===value}" data-${mode}="${id}" data-value="${value}">${value} 分钟</button>`).join('')}</fieldset>`}
+function setup(){
+  const picks = keys.map(id=>`<div><button class="choice cardhead" data-pick="${id}" aria-pressed="${state.draft[id]}">${iconBox(id)}<span class="grow"><strong>${habits[id].name}</strong><span class="small">${habits[id].category}</span></span><span class="indicator" aria-hidden="true">${state.draft[id]?icon('check'):''}</span></button>${state.draft[id]?options(id,state.draftGoals[id],'draftgoal'):''}</div>`).join('');
+  const tip=keys.some(id=>state.draft[id])?(state.started?'重新开始会清空当前演示记录。':'以后可以在习惯详情调整。'):'请至少选择一个习惯。';
+  return `${head(brand,'起步设置')}<div class="screenbody">${title('从一件小事开始')}<p class="lead">选一个你愿意试试的小目标。日程变了，目标也可以跟着变。</p><div class="art" aria-hidden="true"><i class="sun"></i><i class="ground"></i><i class="path"></i><i class="ray"></i><i class="ray"></i></div><fieldset class="setup-group"><legend>选一个或两个习惯</legend><div class="stack">${picks}</div></fieldset></div><div class="footer"><p class="note">${tip}</p><button class="solid full" data-start ${keys.some(id=>state.draft[id])?'':'disabled'}>${state.started?'重新开始演示':'开始我的计划'}</button></div>`;
+}
+function today(){
+  const actionCount = state.active.filter(id=>isAction(state.today[id])).length;
+  const resolved = state.active.every(id=>state.today[id]);
+  const cards = state.active.map(id=>{
+    const record = state.today[id];
+    return `<article class="card"><button class="cardhead cardlink" data-detail="${id}">${iconBox(id)}<span class="grow"><strong>${habits[id].name}</strong><span class="small">${record?recordText(id,record):goalLabel(id,state.goals[id])}</span></span>${icon('chev')}</button><div class="actions">${record?`<button class="quiet" data-undo="${id}">撤销${habits[id].category}记录</button>`:`<button class="solid" data-done="${id}" aria-label="完成${habits[id].name}">记为完成</button><button class="secondary" data-more="${id}" aria-label="${habits[id].name}的其他安排">换个安排</button>`}</div></article>`;
+  }).join('');
+  return `${head(brand,dateLabel())}<div class="screenbody">${title('今日计划')}<div class="today-hero"><div class="meta">今天的行动</div><div class="count mono" aria-label="已行动 ${actionCount} 项，共 ${state.active.length} 项">${actionCount}<span> / ${state.active.length}</span></div><p>${resolved?'今天的安排已记录。':'完成和轻量版都计入行动。'}</p><i class="orb" aria-hidden="true"></i></div><div class="sectionline"><h3>我的习惯</h3><span>${state.active.length} 项</span></div>${cards?`<div class="stack">${cards}</div>`:`<div class="empty"><p>还没有今日计划。</p>${routeButton('setup','设置一个小目标')}</div>`}<p class="today-note">${resolved?'下次打开，从当天的安排继续。':'哪怕昨天没记录，今天也可以照常开始。'}</p></div>${nav('today')}`;
+}
+function detail(){
+  const id=state.detail, habit=habits[id], active=state.active.includes(id), record=state.today[id];
+  return `${head(back(state.detailFrom==='week'?'week':'today'),habit.category+' / 习惯')}<div class="screenbody"><div class="detail-title">${iconBox(id)}${title(habit.name)}</div><p class="lead">${habit.cue}</p>${active?`<div class="goalblock ${id}"><p>默认目标</p><div class="big mono">${state.goals[id]}<span>${habit.unit}</span></div><p>${record?`今日${record.state==='rest'?'已安排休息':`已记录 · ${record.state==='done'?record.goal+' 分钟':habit.short}`}`:goalLabel(id,state.goals[id])}</p><button class="quiet" data-adjust="${id}">调整目标</button></div><article class="card fallback"><h3>日程挤满时</h3><p>${habit.lightCue}</p></article><div class="sectionline"><h3>本周记录</h3><span>周一至周日</span></div>${rail(id)}${legend}`:`<div class="empty"><p>这个习惯还没加入你的计划。</p>${routeButton('setup','回到初次设置')}</div>`}</div>`;
+}
+function week(){
+  const total=state.active.reduce((sum,id)=>sum+records(id).filter(isAction).length,0);
+  const hasAny=state.active.some(id=>records(id).some(record=>record && record!=='future'));
+  const summary=total?'包含完成与轻量版。':hasAny?'本周已记录休息。':'记录一次行动后，会显示在这里。';
+  const rows=state.active.map(id=>`<article class="card week-card"><button class="cardhead cardlink" data-detail="${id}">${iconBox(id)}<strong class="grow">${habits[id].name}</strong><span class="sum">${records(id).filter(isAction).length} 次 ${icon('chev')}</span></button>${rail(id,false)}</article>`).join('');
+  const monday=state.day-dayIndex();
+  return `${head(brand,`${shortDate(monday)} — ${shortDate(monday+6)}`)}<div class="screenbody">${title('每周回顾')}<div class="week-total"><p>本周行动</p><div class="big mono">${total}<span>次</span></div><p>${summary}</p><i class="bloom" aria-hidden="true"></i></div>${rows?`<div class="sectionline"><h3>一周的节奏</h3><span>截至${weekdays[dayIndex()]}</span></div><div class="rail days" aria-hidden="true">${weekdays.map(x=>`<span>${x.at(-1)}</span>`).join('')}</div><div class="stack">${rows}</div>${legend}<div class="nudge"><h3>接下来怎么安排？</h3><p>如果这周有点挤，可以选一个更小的目标。</p><button class="textlink" data-detail="${state.active[0]}">查看并调整${habits[state.active[0]].category}目标 →</button></div>`:`<div class="empty"><p>设置习惯后即可查看回顾。</p>${routeButton('setup','设置习惯')}</div>`}</div>${nav('week')}`;
+}
+const renderers = {setup,today,detail,week};
+function render(view){document.getElementById(view).innerHTML=renderers[view]()}
+function renderAll(){views.forEach(render)}
+function show(view, move=true){
+  state.screen=view;
+  document.querySelectorAll('[data-screen]').forEach(el=>el.classList.toggle('current',el.dataset.screen===view));
+  document.querySelectorAll('.screen-picker button').forEach(el=>el.setAttribute('aria-current',String(el.dataset.route===view)));
+  if(move){const heading=document.querySelector(`#${view} h2`); heading.focus({preventScroll:true}); heading.scrollIntoView({block:'nearest'});}
+}
+function announce(text){
+  const toast=document.getElementById('toast');
+  clearTimeout(toastTimer); toast.textContent=text;
+  toastTimer=setTimeout(()=>{toast.textContent=''},4400);
+}
+function focusSelector(selector){document.querySelector(selector)?.focus({preventScroll:true})}
+function setRecord(id,value, focus=true){
+  state.today[id]=value?initial(value,state.goals[id]):null;
+  ['today','detail','week'].forEach(render);
+  if(focus) focusSelector(`#today [data-${value?'undo':'done'}="${id}"]`);
+  const hero=document.querySelector('.today-hero .count'); hero.classList.add('pulse');
+  announce(`${habits[id].name}，${value?recordText(id,state.today[id]):'已撤销记录'}。`);
+}
+function openDialog(mode,id,button){
+  returnFocus=button;
+  dialogHabit=id;
+  tempGoal=state.goals[id];
+  const close=`<button class="iconbtn close" data-close aria-label="关闭" autofocus>${icon('close')}</button>`;
+  if(mode==='more'){
+    dialog.innerHTML=`<div class="shadehead"><h2 id="dialog-title">换个安排</h2>${close}</div><p class="note">只调整今天。下次可以继续原目标。</p><div class="stack"><button class="secondary" data-alt="light">轻量版 · ${habits[id].light}</button><button class="quiet" data-alt="rest">今天休息</button></div>`;
+  }else{
+    dialog.innerHTML=`<div class="shadehead"><h2 id="dialog-title">调整${habits[id].category}目标</h2>${close}</div><p class="note">已有记录会保留当时的目标。</p><div id="adjust-options">${options(id,tempGoal,'editgoal')}</div><button class="solid full" data-save>保存目标</button>`;
+  }
+  dialog.showModal();
+}
+dialog.addEventListener('close',()=>{if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true}); returnFocus=null;});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const a=button.dataset;
+  if(a.route){show(a.route);return;}
+  if('tomorrow' in a){
+    state.day+=1;
+    keys.forEach(id=>{state.history[id].push(state.today[id]);state.today[id]=null;});
+    renderAll();show('today');announce(`现在是${weekdays[dayIndex()]}。今天的安排可以照常开始。`);return;
+  }
+  if(a.pick){state.draft[a.pick]=!state.draft[a.pick];render('setup');focusSelector(`[data-pick="${a.pick}"]`);return;}
+  if(a.draftgoal){state.draftGoals[a.draftgoal]=a.value;render('setup');focusSelector(`[data-draftgoal="${a.draftgoal}"][data-value="${a.value}"]`);return;}
+  if('start' in a){
+    state.active=keys.filter(id=>state.draft[id]);state.goals={...state.draftGoals};state.detail=state.active[0];state.detailFrom='today';state.day=5;state.started=true;
+    state.today={walk:null,sleep:null};state.history={walk:Array(5).fill(null),sleep:Array(5).fill(null)};
+    renderAll();show('today');announce('今日计划已建立。');return;
+  }
+  if(a.detail){state.detail=a.detail;state.detailFrom=button.closest('[data-screen]')?.dataset.screen;render('detail');show('detail');return;}
+  if(a.done){setRecord(a.done,'done');return;}
+  if(a.undo){setRecord(a.undo,null);return;}
+  if(a.more||a.adjust){openDialog(a.more?'more':'adjust',a.more||a.adjust,button);return;}
+  if('close' in a){dialog.close();return;}
+  if(a.alt){const id=dialogHabit;dialog.close();setRecord(id,a.alt);return;}
+  if(a.editgoal){tempGoal=a.value;document.querySelectorAll('[data-editgoal]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.value===tempGoal)));return;}
+  if('save' in a){
+    const id=dialogHabit;state.goals[id]=tempGoal;state.draftGoals[id]=tempGoal;dialog.close();renderAll();focusSelector(`#detail [data-adjust="${id}"]`);announce(`目标已更新为 ${tempGoal} 分钟。`);
+  }
+});
+renderAll();show('setup',false);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#e6e4dc"/>
+  <path d="M0 124H1200M0 764H1200M72 0V900M1128 0V900" stroke="#d1d0c8"/>
+  <text x="70" y="82" fill="#66705e" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">YULIANG / PERSONAL FINANCE UI</text>
+  <g transform="translate(118 176)">
+    <rect width="282" height="580" rx="36" fill="#090a0a"/>
+    <rect x="9" y="9" width="264" height="562" rx="29" fill="#121415"/>
+    <text x="30" y="46" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="10">9:41　　●●●　▰</text>
+    <text x="28" y="88" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="23" font-weight="700">余<tspan fill="#d8f36f">量</tspan></text>
+    <rect x="24" y="112" width="234" height="142" rx="20" fill="#1a1d1e" stroke="#2c3030"/>
+    <text x="42" y="145" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="13">本月可自由支配</text>
+    <text x="42" y="190" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="31" font-weight="700">¥ 4,280</text>
+    <text x="42" y="221" fill="#9b9f9c" font-family="Arial,sans-serif" font-size="11">收入 ¥12,000　支出 ¥7,720</text>
+    <rect x="24" y="270" width="234" height="102" rx="17" fill="#d8f36f"/>
+    <text x="42" y="301" fill="#526039" font-family="Arial,sans-serif" font-size="12">今日建议可用</text>
+    <text x="42" y="344" fill="#20251b" font-family="Arial,sans-serif" font-size="28" font-weight="700">¥ 186</text>
+    <rect x="24" y="389" width="234" height="64" rx="15" fill="#1a1d1e" stroke="#2c3030"/>
+    <text x="42" y="419" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="12">最近记录</text>
+    <text x="42" y="441" fill="#9b9f9c" font-family="Arial,sans-serif" font-size="10">咖啡与早餐　　− ¥32</text>
+    <rect x="9" y="512" width="264" height="59" rx="0" fill="#151718"/>
+    <text x="42" y="546" fill="#d8f36f" font-family="Arial,sans-serif" font-size="10">总览　　 ＋记账　　 ◷趋势</text>
+  </g>
+  <g transform="translate(460 176)">
+    <rect width="282" height="580" rx="36" fill="#090a0a"/><rect x="9" y="9" width="264" height="562" rx="29" fill="#121415"/>
+    <text x="30" y="46" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="10">9:41　　●●●　▰</text>
+    <text x="28" y="88" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="23" font-weight="700">支出趋势</text>
+    <rect x="24" y="111" width="234" height="210" rx="18" fill="#1a1d1e" stroke="#2c3030"/>
+    <text x="42" y="144" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="12">3 月总支出</text>
+    <text x="42" y="181" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="26" font-weight="700">¥ 4,880</text>
+    <circle cx="101" cy="245" r="40" stroke="#d8f36f" stroke-width="13" stroke-dasharray="86 166" transform="rotate(-90 101 245)"/>
+    <circle cx="101" cy="245" r="40" stroke="#f18568" stroke-width="13" stroke-dasharray="52 200" stroke-dashoffset="-89" transform="rotate(-90 101 245)"/>
+    <circle cx="101" cy="245" r="40" stroke="#9bb7c8" stroke-width="13" stroke-dasharray="42 210" stroke-dashoffset="-143" transform="rotate(-90 101 245)"/>
+    <text x="158" y="225" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="10">餐饮　34%</text><text x="158" y="247" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="10">居住　22%</text><text x="158" y="269" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="10">出行　16%</text>
+    <rect x="24" y="340" width="234" height="132" rx="18" fill="#1a1d1e" stroke="#2c3030"/><text x="42" y="369" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="12">每日支出</text>
+    <path d="M48 438V412M80 438V389M112 438V404M144 438V396M176 438V378M208 438V397M238 438V415" stroke="#d8f36f" stroke-width="12" stroke-linecap="round"/>
+    <rect x="9" y="512" width="264" height="59" fill="#151718"/><text x="42" y="546" fill="#d8f36f" font-family="Arial,sans-serif" font-size="10">总览　　 ＋记账　　 ◷趋势</text>
+  </g>
+  <g transform="translate(802 176)">
+    <rect width="282" height="580" rx="36" fill="#090a0a"/><rect x="9" y="9" width="264" height="562" rx="29" fill="#121415"/>
+    <text x="30" y="46" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="10">9:41　　●●●　▰</text>
+    <text x="28" y="88" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="23" font-weight="700">预算管理</text>
+    <text x="28" y="115" fill="#9b9f9c" font-family="Arial,sans-serif" font-size="11">这个月的安排　¥8,000</text>
+    <rect x="24" y="137" width="234" height="112" rx="17" fill="#1a1d1e" stroke="#2c3030"/><text x="42" y="169" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="12">已使用</text><text x="42" y="207" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="24" font-weight="700">¥ 4,880</text><rect x="42" y="224" width="190" height="5" rx="3" fill="#343839"/><rect x="42" y="224" width="116" height="5" rx="3" fill="#d8f36f"/>
+    <text x="28" y="285" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="12">分类预算</text>
+    <text x="30" y="324" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="11">餐饮</text><text x="204" y="324" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="11">¥1,240</text><rect x="30" y="336" width="220" height="4" rx="2" fill="#343839"/><rect x="30" y="336" width="138" height="4" rx="2" fill="#f18568"/>
+    <text x="30" y="374" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="11">居住</text><text x="204" y="374" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="11">¥1,800</text><rect x="30" y="386" width="220" height="4" rx="2" fill="#343839"/><rect x="30" y="386" width="151" height="4" rx="2" fill="#9bb7c8"/>
+    <text x="30" y="424" fill="#aeb4ae" font-family="Arial,sans-serif" font-size="11">出行</text><text x="204" y="424" fill="#f2f3ee" font-family="Arial,sans-serif" font-size="11">¥360</text><rect x="30" y="436" width="220" height="4" rx="2" fill="#343839"/><rect x="30" y="436" width="99" height="4" rx="2" fill="#d8f36f"/>
+    <rect x="9" y="512" width="264" height="59" fill="#151718"/><text x="42" y="546" fill="#d8f36f" font-family="Arial,sans-serif" font-size="10">总览　　 ＋记账　　 ◷预算</text>
+  </g>
+  <text x="70" y="840" fill="#646b61" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">CASH FLOW / CLARITY THROUGH COLOR</text>
+</svg>
